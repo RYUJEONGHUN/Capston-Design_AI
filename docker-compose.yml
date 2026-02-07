@@ -8,4 +8,9 @@ services:
     volumes:
       - ./app:/code/app  # 로컬의 app 폴더를 컨테이너 안으로 실시간 연결
     container_name: incheon_mate_fastapi
-    
+    networks:
+      - incheon_mate_network
+
+networks:
+  incheon_mate_network:
+    external: true

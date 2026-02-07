@@ -1,9 +1,6 @@
 import json
-import boto3
-from app.core.config import settings
+from app.core.config import settings, bedrock_client
 
-# Bedrock 클라이언트 설정 (settings의 region_name 사용)
-client = boto3.client("bedrock-runtime", region_name=settings.AWS_REGION)
 
 # AI가 참고할 가이드라인 (System Prompt)
 PARSING_PROMPT = """당신은 사용자의 질문에서 여행 의도를 분석하는 전문가입니다.
@@ -25,7 +22,7 @@ def parse_user_intent(message: str) -> dict:
     사용자의 질문을 해석하여 검색 조건(JSON)으로 변환합니다.
     """
     try:
-        response = client.converse(
+        response = bedrock_client.converse(
             modelId=settings.BEDROCK_MODEL_ID,
             system=[{"text": PARSING_PROMPT}],
             messages=[{"role": "user", "content": [{"text": message}]}],

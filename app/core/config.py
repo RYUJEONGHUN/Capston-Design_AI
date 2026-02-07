@@ -1,6 +1,8 @@
 # app/core/config.py
 import os
 from pydantic_settings import BaseSettings
+import boto3
+
 
 class Settings(BaseSettings):
     # 기본값 설정 및 환경 변수(.env)에서 읽어오기
@@ -11,3 +13,9 @@ class Settings(BaseSettings):
         env_file = ".env"
 
 settings = Settings()
+
+
+bedrock_client = boto3.client(
+    "bedrock-runtime",
+    region_name=settings.AWS_REGION
+)
